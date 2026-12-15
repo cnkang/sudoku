@@ -3,11 +3,10 @@
 // This is a known vite-plus/vitest type compatibility issue — safe to suppress in config files.
 
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type PluginOption } from 'vite-plus';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = import.meta.dirname;
 
 export default defineConfig({
   fmt: {
@@ -35,7 +34,7 @@ export default defineConfig({
   plugins: [react()] as PluginOption[],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(projectRoot, './src'),
     },
   },
   test: {

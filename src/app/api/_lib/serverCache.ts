@@ -198,20 +198,21 @@ export async function getOptimizedPuzzle(
   }
 
   const pendingKey = `${cacheKey}:${forceRefresh ? 'refresh' : 'normal'}`;
-  const existing = pendingPuzzles.get(pendingKey);
-  if (existing) return existing;
-  if (pendingPuzzles.size >= 50) throw new Error('Puzzle generation is busy. Please retry.');
-  const generation = Symbol(cacheKey);
-  latestGeneration.set(cacheKey, generation);
-  const pending = getCachedPuzzle(difficulty, gridSize, seed)
-    .then((puzzle) => {
-      if (latestGeneration.get(cacheKey) === generation) puzzleLRUCache.set(cacheKey, puzzle);
-      return { ...puzzle, cached: false };
-    })
-    .finally(() => {
-      if (pendingPuzzles.get(pendingKey) === pending) pendingPuzzles.delete(pendingKey);
-      if (latestGeneration.get(cacheKey) === generation) latestGeneration.delete(cacheKey);
-    });
-  pendingPuzzles.set(pendingKey, pending);
-  return pending;
+
+  // Node.js 26's Map.getOrInsertComputed keeps the check-and-insert atomic.
+  return pendingPuzzles.getOrInsertComputed(pendingKey, () => {
+    if (pendingPuzzles.size >= 50) throw new Error('Puzzle generation is busy. Please retry.');
+    const generation = Symbol(cacheKey);
+    latestGeneration.set(cacheKey, generation);
+    const pending = getCachedPuzzle(difficulty, gridSize, seed)
+      .then((puzzle) => {
+        if (latestGeneration.get(cacheKey) === generation) puzzleLRUCache.set(cacheKey, puzzle);
+        return { ...puzzle, cached: false };
+      })
+      .finally(() => {
+        if (pendingPuzzles.get(pendingKey) === pending) pendingPuzzles.delete(pendingKey);
+        if (latestGeneration.get(cacheKey) === generation) latestGeneration.delete(cacheKey);
+      });
+    return pending;
+  });
 }

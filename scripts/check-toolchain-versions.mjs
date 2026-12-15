@@ -21,8 +21,8 @@ export function checkToolchainVersions(manifest, vitePlus, installed) {
 
 if (import.meta.main) {
   try {
-    const require = createRequire(new URL('../package.json', import.meta.url));
-    const manifest = require('./package.json');
+    const require = createRequire(import.meta.url);
+    const manifest = require('../package.json');
     const vitePlusPath = require.resolve('vite-plus/package.json');
     const vitePlus = require(vitePlusPath);
     const bundledRequire = createRequire(vitePlusPath);

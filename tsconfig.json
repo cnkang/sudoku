@@ -24,7 +24,8 @@
     "noImplicitOverride": true,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
-    // TypeScript 5.9+ optimizations
+    // Node.js 26 runs TypeScript directly, so only erasable syntax is allowed.
+    "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "useDefineForClassFields": true,
     "ignoreDeprecations": "6.0",
@@ -44,7 +45,7 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "types": ["vitest/globals"],
+  "types": ["vitest/globals", "node"],
   "exclude": [
     "node_modules",
     "src/test-setup.ts",

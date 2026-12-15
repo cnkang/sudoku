@@ -142,14 +142,16 @@
 
 ## 环境要求
 
-- Node.js `24.22.1` LTS（见 `.nvmrc`）
+- Node.js `26.15.0` LTS（见 `.nvmrc`）
 - `pnpm 12.15.0+`
+
+Node.js 26 不再内置 Corepack，请直接安装 pnpm。
 
 ## 安装
 
 ```bash
-corepack enable
-corepack use pnpm@12.15.0
+nvm use
+npm install -g pnpm@12.15.0
 pnpm install
 ```
 

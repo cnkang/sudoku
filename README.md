@@ -22,12 +22,18 @@ A new worker waits for an update to be accepted. The non-versioned manifest reva
 
 ## Run locally
 
-Use the Node version in `.nvmrc` and pnpm version in `package.json`.
+Use Node.js 26.15.0 LTS from `.nvmrc` and pnpm 12.15.0 from `package.json`. Node.js 26
+no longer bundles Corepack, so install pnpm directly:
 
 ```sh
+nvm use
+npm install -g pnpm@12.15.0
 pnpm install --frozen-lockfile
 pnpm dev
 ```
+
+TypeScript scripts run through Node.js's built-in type stripping, so
+`--experimental-strip-types` is no longer needed.
 
 ```sh
 pnpm quality

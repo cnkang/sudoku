@@ -6,16 +6,20 @@ codebase and runtime behavior.
 ## Scope
 
 This migration guide targets:
-- Consumers upgrading to the 3.0.0 toolchain (Node 24 LTS, pnpm 11, TypeScript 7).
+- Consumers upgrading to the Node.js 26 LTS toolchain (Node 26.15.0, pnpm 12, TypeScript 7).
 - Integrators relying on API behavior or client-side persistence.
 - Teams adopting the Apple Design System UI.
 
-## Upgrading to 3.0.0
+## Upgrading to Node.js 26 LTS
 
 ### Toolchain
-- **Node.js**: now requires 24.22.1 LTS (see `.nvmrc` / `.node-version`).
+- **Node.js**: now requires 26.15.0 LTS (see `.nvmrc` / `.node-version`).
   Use `nvm use` or ensure your runtime matches; older Node versions are no longer supported.
-- **pnpm**: now requires pnpm 12.15.0+. Run `corepack use pnpm@12.15.0`.
+- **pnpm**: now requires pnpm 12.15.0+. Node.js 26 no longer ships Corepack, so
+  install pnpm directly with `npm install -g pnpm@12.15.0`.
+- **TypeScript execution**: Node.js 26 strips types by default. The scripts run
+  without `--experimental-strip-types`; `erasableSyntaxOnly` keeps source code
+  compatible with native type stripping.
 - **pnpm configuration**: settings moved from the ignored `package.json` `pnpm`
   field and the unread `.pnpmrc` into `pnpm-workspace.yaml` (the pnpm 11 home for
   settings). `node_modules` now uses a hoisted layout (`nodeLinker: hoisted`).
@@ -81,8 +85,8 @@ Action:
 
 ## Suggested Upgrade Checklist
 
-1. Switch Node to 24.22.1: `nvm use` (or ensure your runtime matches `.nvmrc`).
-2. Switch pnpm to 12.15.0: `corepack use pnpm@12.15.0`.
+1. Switch Node to 26.15.0: `nvm use` (or ensure your runtime matches `.nvmrc`).
+2. Install pnpm 12.15.0 directly: `npm install -g pnpm@12.15.0`.
 3. Pull latest dependencies and install with lockfile:
    - `pnpm install --frozen-lockfile`
 4. Run static and type checks:

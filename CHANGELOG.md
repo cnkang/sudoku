@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Require Node.js 26.15.0 LTS. TypeScript scripts now use native type stripping,
+  so `--experimental-strip-types` is removed, and `erasableSyntaxOnly` keeps the
+  source compatible with running `.ts` files directly.
+- Install pnpm directly instead of through Corepack, which Node.js 26 no longer
+  bundles. Vercel and the documentation use the same direct pnpm commands.
+- Use `import.meta.dirname` in the Vite config, `Map.getOrInsertComputed` for the
+  in-flight puzzle map, and `Uint8Array#toHex()` for CSRF tokens.
+- Guard browser storage access now that Node.js 26 exposes a server-side
+  `localStorage` global.
+
 ## [3.2.0] - 2026-11-19
 
 This release polishes the game UI across layout, interaction, theming and

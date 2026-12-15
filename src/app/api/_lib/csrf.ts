@@ -28,7 +28,7 @@ const csrfTokenStore = new Map<string, { token: string; expiresAt: number }>();
 function generateSecureToken(): string {
   const array = new Uint8Array(CSRF_TOKEN_LENGTH);
   crypto.getRandomValues(array);
-  return Array.from(array, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return array.toHex();
 }
 
 /**

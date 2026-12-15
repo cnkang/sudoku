@@ -102,6 +102,12 @@ const isAccessibilitySettings = (value: unknown): value is AccessibilitySettings
 };
 
 const getLocalStorage = (): Storage | undefined => {
+  // Node.js 26 exposes an undefined `localStorage` global on the server. Only
+  // touch it once a browser window exists to avoid the Web Storage warning.
+  if (typeof globalThis.window === 'undefined') {
+    return undefined;
+  }
+
   try {
     return globalThis.localStorage;
   } catch {
