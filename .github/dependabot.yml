@@ -27,11 +27,16 @@ updates:
     # Vite Plus owns the Vitest runner version. Upgrade this coupled set with
     # the target Vite Plus migrator, then align coverage/UI (see README.md).
     # A Dependabot group alone cannot make upstream latest versions compatible.
+    #
+    # vp 1.6 resolves the project's oxlint ahead of the bundled 1.93.0 copy.
+    # oxlint >= 1.98.0 imports vite-plus/config, which vite-plus 1.6.0 does not
+    # export (added in 1.10.0). Remove this ignore when Vite+ is upgraded.
     ignore:
       - dependency-name: 'vite-plus'
       - dependency-name: 'vite'
       - dependency-name: 'vitest'
       - dependency-name: '@vitest/*'
+      - dependency-name: 'oxlint'
       # Ignore Playwright major/minor auto-updates (manual version control).
       - dependency-name: '@playwright/test'
         update-types:

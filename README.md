@@ -53,6 +53,11 @@ and pin `vitest`, `@vitest/coverage-v8`, and `@vitest/ui` to that runner's
 exact version. These packages are excluded from independent Dependabot updates;
 grouping their latest releases does not guarantee compatible versions.
 
+`vp check` on Vite+ 1.6 runs the project's `oxlint` before the bundled 1.93.0 copy.
+Oxlint 1.98.0 and later import `vite-plus/config`, which 1.6.0 does not export, so
+`oxlint` stays pinned at 1.97.0 and is excluded from Dependabot until Vite+ is
+upgraded to 1.10.0 or newer.
+
 For upgrades, follow the [Vite Plus upgrade guide](https://www.viteplus.dev/guide/upgrade-project)
 and run the target version's migrator before updating project dependencies
 (`pnpm dlx vite-plus@<target-version> migrate`). Check the bundled runner with

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkToolchainVersions } from './check-toolchain-versions.mjs';
+import { checkOxlintVitePlusConfig, checkToolchainVersions } from './check-toolchain-versions.mjs';
 
 const manifest = {
   devDependencies: {
@@ -60,4 +60,49 @@ test('rejects upstream Vite in place of the bundled core alias', () => {
 test('rejects a stale installed Vite core', () => {
   const errors = checkToolchainVersions(manifest, vitePlus, { ...installed, vite: '1.0.0' });
   assert.match(errors.join('\n'), /installed/);
+});
+
+const vitePlusWithoutConfigExport = { version: '1.6.0', exports: { '.': './dist/index.js' } };
+const vitePlusWithConfigExport = {
+  version: '1.10.0',
+  exports: { '.': './dist/index.js', './config': './dist/config.js' },
+};
+
+test('accepts oxlint 1.97.0 when Vite Plus does not export ./config', () => {
+  const project = { devDependencies: { oxlint: '1.97.0' } };
+  assert.deepEqual(checkOxlintVitePlusConfig(project, vitePlusWithoutConfigExport, '1.97.0'), []);
+});
+
+test('accepts oxlint 1.98.0 when Vite Plus exports ./config', () => {
+  const project = { devDependencies: { oxlint: '1.98.0' } };
+  assert.deepEqual(checkOxlintVitePlusConfig(project, vitePlusWithConfigExport, '1.98.0'), []);
+});
+
+test('rejects oxlint 1.98.0 when Vite Plus does not export ./config', () => {
+  const project = { devDependencies: { oxlint: '1.98.0' } };
+  const errors = checkOxlintVitePlusConfig(project, vitePlusWithoutConfigExport, '1.98.0');
+  assert.match(errors.join('\n'), /vite-plus\/config/);
+});
+
+test('rejects a floating oxlint pin', () => {
+  const project = { devDependencies: { oxlint: '^1.97.0' } };
+  assert.match(
+    checkOxlintVitePlusConfig(project, vitePlusWithoutConfigExport, '1.97.0').join('\n'),
+    /exact version/,
+  );
+});
+
+test('rejects an installed oxlint that does not match the pin', () => {
+  const project = { devDependencies: { oxlint: '1.97.0' } };
+  assert.match(
+    checkOxlintVitePlusConfig(project, vitePlusWithoutConfigExport, '1.98.0').join('\n'),
+    /installed/,
+  );
+});
+
+test('ignores projects that do not depend on oxlint directly', () => {
+  assert.deepEqual(
+    checkOxlintVitePlusConfig({ devDependencies: {} }, vitePlusWithoutConfigExport),
+    [],
+  );
 });
