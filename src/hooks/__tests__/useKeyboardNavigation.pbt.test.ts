@@ -101,8 +101,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid size and any valid cell position, arrow key navigation should
    * move to the correct adjacent cell within grid bounds
    */
-  it('should navigate to valid adjacent cells with arrow keys', () => {
-    fc.assert(
+  it('should navigate to valid adjacent cells with arrow keys', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         fc.integer({ min: 0, max: 8 }), // row
@@ -179,8 +179,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid configuration, number input should only accept values
    * from 1 to maxValue and reject invalid inputs
    */
-  it('should only accept valid number inputs based on grid size', () => {
-    fc.assert(
+  it('should only accept valid number inputs based on grid size', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         cellPositionArbitrary(9), // Use max size for position
@@ -250,8 +250,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid configuration, Tab navigation should move through cells
    * in a logical reading order (left-to-right, top-to-bottom)
    */
-  it('should maintain logical tab order across all grid sizes', () => {
-    fc.assert(
+  it('should maintain logical tab order across all grid sizes', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         fc.boolean(), // shiftKey
@@ -301,8 +301,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid configuration, keyboard shortcuts (Ctrl+H for help, Escape, etc.)
    * should work consistently regardless of grid size
    */
-  it('should handle keyboard shortcuts consistently across grid sizes', () => {
-    fc.assert(
+  it('should handle keyboard shortcuts consistently across grid sizes', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         cellPositionArbitrary(9),
@@ -364,8 +364,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any valid cell position, focusing a cell should trigger appropriate callbacks
    * and maintain consistent behavior across grid sizes
    */
-  it('should manage focus consistently across all cell positions', () => {
-    fc.assert(
+  it('should manage focus consistently across all cell positions', async () => {
+    await fc.assert(
       fc.property(gridConfigArbitrary, cellPositionArbitrary(9), (gridConfig, position) => {
         const { row, col } = position;
 
@@ -410,8 +410,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid configuration and cell position, Backspace and Delete keys
    * should consistently clear cell values
    */
-  it('should handle deletion keys consistently', () => {
-    fc.assert(
+  it('should handle deletion keys consistently', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         cellPositionArbitrary(9),
@@ -463,8 +463,8 @@ describe('useKeyboardNavigation Property-Based Tests', () => {
    * For any grid configuration, when navigation is disabled, keyboard events
    * should not trigger navigation or input changes
    */
-  it('should respect disabled state consistently', () => {
-    fc.assert(
+  it('should respect disabled state consistently', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         cellPositionArbitrary(9),

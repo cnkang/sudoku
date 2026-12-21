@@ -173,8 +173,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * The system should provide basic accessibility structure for all configurations
    * Validates: Requirements 9.5, 9.8
    */
-  it('should provide basic accessibility structure', () => {
-    fc.assert(
+  it('should provide basic accessibility structure', async () => {
+    await fc.assert(
       fc.property(themeArb, booleanArb, uniqueIdArb, (theme, childMode, testId) => {
         const { container, unmount } = render(
           <AccessibilityContainer theme={theme} childMode={childMode} testId={testId} />,
@@ -207,8 +207,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * Pattern-based visual cues should be available for colorblind accessibility
    * Validates: Requirements 9.5, 9.8
    */
-  it('should provide pattern-based visual cues', () => {
-    fc.assert(
+  it('should provide pattern-based visual cues', async () => {
+    await fc.assert(
       fc.property(themeArb, feedbackTypeArb, uniqueIdArb, (theme, feedbackType, testId) => {
         const { container, unmount } = render(
           <PatternFeedbackContainer
@@ -246,8 +246,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * High contrast mode should apply appropriate styling
    * Validates: Requirements 9.5, 9.8
    */
-  it('should support high contrast mode', () => {
-    fc.assert(
+  it('should support high contrast mode', async () => {
+    await fc.assert(
       fc.property(themeArb, uniqueIdArb, (theme, testId) => {
         // Test normal mode
         const { rerender, container, unmount } = render(
@@ -281,8 +281,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * Reduced motion preferences should be respected
    * Validates: Requirements 9.5, 9.8
    */
-  it('should respect reduced motion preferences', () => {
-    fc.assert(
+  it('should respect reduced motion preferences', async () => {
+    await fc.assert(
       fc.property(themeArb, uniqueIdArb, (theme, testId) => {
         const { container, unmount } = render(
           <ReducedMotionContainer theme={theme} reducedMotion={true} testId={testId} />,
@@ -304,8 +304,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * Child mode should provide additional accessibility features
    * Validates: Requirements 9.5, 9.8
    */
-  it('should provide child-friendly accessibility features', () => {
-    fc.assert(
+  it('should provide child-friendly accessibility features', async () => {
+    await fc.assert(
       fc.property(themeArb, uniqueIdArb, (theme, testId) => {
         // Test child mode
         const { rerender, container, unmount } = render(
@@ -342,8 +342,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * Screen reader support should be comprehensive
    * Validates: Requirements 9.5, 9.8
    */
-  it('should provide screen reader support', () => {
-    fc.assert(
+  it('should provide screen reader support', async () => {
+    await fc.assert(
       fc.property(themeArb, feedbackTypeArb, uniqueIdArb, (theme, feedbackType, testId) => {
         const { container, unmount } = render(
           <ScreenReaderContainer
@@ -374,8 +374,8 @@ describe('VisualFeedbackSystem Property-Based Tests', () => {
    * Keyboard navigation should be supported
    * Validates: Requirements 9.5, 9.8
    */
-  it('should support keyboard navigation', () => {
-    fc.assert(
+  it('should support keyboard navigation', async () => {
+    await fc.assert(
       fc.property(themeArb, uniqueIdArb, (theme, testId) => {
         const mockToggle = vi.fn();
 

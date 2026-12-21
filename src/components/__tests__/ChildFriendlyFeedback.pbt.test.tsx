@@ -152,8 +152,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * The system should provide positive visual feedback for valid moves in child mode
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide positive visual feedback in child mode', () => {
-    fc.assert(
+  it('should provide positive visual feedback in child mode', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         const { container } = render(<SuccessTrigger theme={theme} />);
 
@@ -174,8 +174,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * Error feedback should use gentle, encouraging approach with warm colors
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide gentle error feedback with encouraging language', () => {
-    fc.assert(
+  it('should provide gentle error feedback with encouraging language', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         const uniqueId = secureRandomId();
         const testId = `gentle-error-trigger-${uniqueId}`;
@@ -204,8 +204,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * Celebration feedback should provide positive reinforcement for achievements
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide celebratory feedback with positive reinforcement', () => {
-    fc.assert(
+  it('should provide celebratory feedback with positive reinforcement', async () => {
+    await fc.assert(
       fc.property(
         childFriendlyThemeArb,
         fc.constantFrom('confetti', 'stars', 'rainbow'),
@@ -233,8 +233,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * Encouragement system should provide supportive feedback during struggles
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide encouraging feedback to maintain motivation', () => {
-    fc.assert(
+  it('should provide encouraging feedback to maintain motivation', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         const { container } = render(<EncouragementTrigger theme={theme} />);
 
@@ -255,8 +255,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * Hint system should provide helpful feedback with child-friendly explanations
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide helpful hint feedback with child-friendly explanations', () => {
-    fc.assert(
+  it('should provide helpful hint feedback with child-friendly explanations', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         const { container } = render(<HintTrigger theme={theme} />);
 
@@ -277,8 +277,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * Pattern legend should be provided in child mode for visual cue understanding
    * Validates: Requirements 2.2, 5.7
    */
-  it('should provide pattern legend in child mode', () => {
-    fc.assert(
+  it('should provide pattern legend in child mode', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         const { container } = render(<PatternLegendTrigger theme={theme} />);
 
@@ -305,8 +305,8 @@ describe('Child-Friendly Visual Feedback Property-Based Tests', () => {
    * All feedback should maintain consistent child-friendly design principles
    * Validates: Requirements 2.2, 5.7
    */
-  it('should maintain consistent child-friendly design across feedback types', () => {
-    fc.assert(
+  it('should maintain consistent child-friendly design across feedback types', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, feedbackTypeArb, (theme, feedbackType) => {
         const { container } = render(
           <FeedbackTypeTrigger theme={theme} feedbackType={feedbackType as FeedbackType} />,

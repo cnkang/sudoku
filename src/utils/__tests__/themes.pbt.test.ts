@@ -19,8 +19,8 @@ describe('Theme Property-Based Tests', () => {
    * or exceed WCAG AAA standards (7:1 for normal text, 4.5:1 for large text)
    * Validates: Requirements 9.1, 9.3
    */
-  it('should ensure all predefined themes meet WCAG AAA compliance standards', () => {
-    fc.assert(
+  it('should ensure all predefined themes meet WCAG AAA compliance standards', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...getAllThemes()), (theme) => {
         // All predefined themes should pass WCAG AAA validation
         const isCompliant = AccessibilityManager.validateThemeCompliance(theme);
@@ -41,8 +41,8 @@ describe('Theme Property-Based Tests', () => {
    * For any critical color combination (text on background, text on primary, etc.),
    * the contrast ratio should meet WCAG AAA standards
    */
-  it('should validate critical color combinations meet WCAG AAA standards', () => {
-    fc.assert(
+  it('should validate critical color combinations meet WCAG AAA standards', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...getChildFriendlyThemes()), (theme) => {
         const { colors } = theme;
 
@@ -77,8 +77,8 @@ describe('Theme Property-Based Tests', () => {
    * For any theme with accessibility settings, touch targets should meet minimum size requirements
    * and focus indicators should be sufficiently visible
    */
-  it('should ensure accessibility settings meet minimum requirements', () => {
-    fc.assert(
+  it('should ensure accessibility settings meet minimum requirements', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...getAllThemes()), (theme) => {
         const { accessibility } = theme;
 
@@ -107,8 +107,8 @@ describe('Theme Property-Based Tests', () => {
    * For any two valid hex colors, the contrast ratio calculation should be mathematically correct
    * and symmetric (order shouldn't matter for the final ratio)
    */
-  it('should calculate contrast ratios correctly and symmetrically', () => {
-    fc.assert(
+  it('should calculate contrast ratios correctly and symmetrically', async () => {
+    await fc.assert(
       fc.property(hexColorArb, hexColorArb, (color1, color2) => {
         const ratio1 = calculateContrastRatio(color1, color2);
         const ratio2 = calculateContrastRatio(color1, color2); // Use same order for symmetry test
@@ -134,8 +134,8 @@ describe('Theme Property-Based Tests', () => {
    * For any theme, generating a high contrast variant should result in improved contrast ratios
    * while maintaining the theme's essential character
    */
-  it('should generate high contrast variants with improved accessibility', () => {
-    fc.assert(
+  it('should generate high contrast variants with improved accessibility', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom(...getChildFriendlyThemes()), (originalTheme) => {
         const highContrastTheme = AccessibilityManager.generateHighContrastVariant(originalTheme);
 
@@ -175,8 +175,8 @@ describe('Theme Property-Based Tests', () => {
    * For any combination of user needs (age group, contrast needs, motion preferences),
    * theme recommendations should only include appropriate themes
    */
-  it('should provide appropriate theme recommendations based on user needs', () => {
-    fc.assert(
+  it('should provide appropriate theme recommendations based on user needs', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('children', 'adults', 'all'),
         fc.boolean(), // needsHighContrast
@@ -215,8 +215,8 @@ describe('Theme Property-Based Tests', () => {
    * For any grid size and screen width, calculated font sizes should be appropriate
    * and meet minimum accessibility requirements
    */
-  it('should calculate optimal font sizes that meet accessibility requirements', () => {
-    fc.assert(
+  it('should calculate optimal font sizes that meet accessibility requirements', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(4, 6, 9), // gridSize
         fc.integer({ min: 320, max: 2560 }), // screenWidth

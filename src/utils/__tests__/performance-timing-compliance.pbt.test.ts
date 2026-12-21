@@ -5,7 +5,7 @@
  * Feature: multi-size-sudoku, Property 12: Performance timing compliance
  */
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { GridConfig } from '@/types';
 import { GRID_CONFIGS } from '@/utils/gridConfig';
@@ -164,7 +164,7 @@ describe('Performance Timing Compliance Property Tests', () => {
    */
   it('should complete grid size transitions within 200ms performance requirement', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // Generate source and target grid sizes
         fc.constantFrom(4, 6, 9),
         fc.constantFrom(4, 6, 9),
@@ -202,14 +202,14 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 100,
-        timeout: 5000,
+        plugins: [fc.timeout(5000)],
       },
     );
   });
 
   it('should maintain performance across different grid size combinations', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         // Generate all possible grid size transitions
         fc
           .tuple(fc.constantFrom(4, 6, 9), fc.constantFrom(4, 6, 9))
@@ -249,14 +249,14 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 100,
-        timeout: 5000,
+        plugins: [fc.timeout(5000)],
       },
     );
   });
 
   it('should handle View Transitions API availability gracefully', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.constantFrom(4, 6, 9),
         fc.constantFrom(4, 6, 9),
         fc.boolean(), // Whether View Transitions API is available
@@ -302,14 +302,14 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 100,
-        timeout: 5000,
+        plugins: [fc.timeout(5000)],
       },
     );
   });
 
   it('should maintain performance under concurrent operations', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.constantFrom(4, 6, 9),
         fc.integer({ min: 1, max: 3 }), // Number of concurrent operations
         fc.integer({ min: 0, max: 50 }), // Network delay simulation
@@ -348,14 +348,14 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 50, // Fewer runs for concurrent tests
-        timeout: 10000,
+        plugins: [fc.timeout(10000)],
       },
     );
   });
 
   it('should scale performance appropriately with grid size', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.constantFrom(4, 6, 9),
         fc.constantFrom(4, 6, 9),
 
@@ -385,14 +385,14 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 100,
-        timeout: 5000,
+        plugins: [fc.timeout(5000)],
       },
     );
   });
 
   it('should handle reduced motion preferences without performance impact', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.constantFrom(4, 6, 9),
         fc.constantFrom(4, 6, 9),
         fc.boolean(), // Reduced motion preference
@@ -426,7 +426,7 @@ describe('Performance Timing Compliance Property Tests', () => {
       ),
       {
         numRuns: 100,
-        timeout: 5000,
+        plugins: [fc.timeout(5000)],
       },
     );
   });

@@ -158,8 +158,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * (orange/yellow) rather than harsh colors (red)
    * Validates: Requirements 2.3
    */
-  it('should consistently use warm colors for error highlighting instead of harsh red', () => {
-    fc.assert(
+  it('should consistently use warm colors for error highlighting instead of harsh red', async () => {
+    await fc.assert(
       fc.property(
         childFriendlyThemeArb,
         errorMessageArb,
@@ -233,8 +233,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * For any gentle error (invalid move), the system should use the gentlest visual treatment
    * with warm orange colors and encouraging language
    */
-  it('should use gentle visual treatment for invalid move errors', () => {
-    fc.assert(
+  it('should use gentle visual treatment for invalid move errors', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, errorMessageArb, (theme, errorMessage) => {
         let gentleErrorTriggered = false;
         const onTriggered = () => {
@@ -295,8 +295,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * For any warning error (conflict detected), the system should use amber/yellow colors
    * with stripe patterns while maintaining encouraging tone
    */
-  it('should use amber warning treatment for conflict errors', () => {
-    fc.assert(
+  it('should use amber warning treatment for conflict errors', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, errorMessageArb, (theme, errorMessage) => {
         let warningErrorTriggered = false;
         const onTriggered = () => {
@@ -353,8 +353,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * For any error type, the system should provide pattern-based visual cues in addition to color
    * to support users with color vision deficiencies
    */
-  it('should provide pattern-based visual cues for colorblind accessibility', () => {
-    fc.assert(
+  it('should provide pattern-based visual cues for colorblind accessibility', async () => {
+    await fc.assert(
       fc.property(
         childFriendlyThemeArb,
         errorMessageArb,
@@ -422,8 +422,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * For any child-friendly theme, error highlighting should maintain consistent warm color approach
    * across all themes while respecting theme-specific color palettes
    */
-  it('should maintain consistent warm color approach across all child-friendly themes', () => {
-    fc.assert(
+  it('should maintain consistent warm color approach across all child-friendly themes', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, errorMessageArb, (theme, errorMessage) => {
         let errorTriggered = false;
         const onTriggered = () => {
@@ -487,8 +487,8 @@ describe('Error Highlighting Consistency Property-Based Tests', () => {
    * For any DOM element that receives error highlighting, the highlighting should use warm colors
    * and gentle visual effects rather than harsh red borders or backgrounds
    */
-  it('should apply gentle highlighting to DOM elements with warm visual effects', () => {
-    fc.assert(
+  it('should apply gentle highlighting to DOM elements with warm visual effects', async () => {
+    await fc.assert(
       fc.property(childFriendlyThemeArb, (theme) => {
         let highlightApplied = false;
         const onTriggered = () => {

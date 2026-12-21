@@ -171,8 +171,8 @@ describe('Property 11: Preference persistence', () => {
     }
   };
 
-  it('should preserve accessibility settings across save/load cycles', () => {
-    fc.assert(
+  it('should preserve accessibility settings across save/load cycles', async () => {
+    await fc.assert(
       fc.property(accessibilityArbitrary, (settings) => {
         // Save settings
         saveAccessibilitySettings(settings);
@@ -227,8 +227,8 @@ describe('Property 11: Preference persistence', () => {
     expect(actual.difficultyProgression).toBe(expected.difficultyProgression);
   };
 
-  it('should maintain progress statistics for all grid sizes independently', () => {
-    fc.assert(
+  it('should maintain progress statistics for all grid sizes independently', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           '4x4': progressStatsArbitrary,
@@ -257,8 +257,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should handle individual grid progress updates correctly', () => {
-    fc.assert(
+  it('should handle individual grid progress updates correctly', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('4x4', '6x6', '9x9'),
         progressStatsArbitrary,
@@ -293,8 +293,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should preserve child mode preference across sessions', () => {
-    fc.assert(
+  it('should preserve child mode preference across sessions', async () => {
+    await fc.assert(
       fc.property(fc.boolean(), (childMode) => {
         // Save child mode
         saveChildMode(childMode);
@@ -309,8 +309,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should preserve grid configuration choices', () => {
-    fc.assert(
+  it('should preserve grid configuration choices', async () => {
+    await fc.assert(
       fc.property(gridConfigArbitrary, (gridConfig) => {
         // Save grid config
         saveGridConfig(gridConfig);
@@ -325,8 +325,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should preserve difficulty settings', () => {
-    fc.assert(
+  it('should preserve difficulty settings', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 1, max: 10 }), (difficulty) => {
         // Save difficulty
         saveDifficulty(difficulty);
@@ -341,8 +341,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should handle complete user preference save/load cycles', () => {
-    fc.assert(
+  it('should handle complete user preference save/load cycles', async () => {
+    await fc.assert(
       fc.property(
         accessibilityArbitrary,
         fc.record({
@@ -387,8 +387,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should handle localStorage unavailability gracefully', () => {
-    fc.assert(
+  it('should handle localStorage unavailability gracefully', async () => {
+    await fc.assert(
       fc.property(accessibilityArbitrary, (settings) => {
         // Temporarily replace localStorage with a broken version
         const originalLocalStorage = globalThis.localStorage;
@@ -436,8 +436,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should handle corrupted localStorage data gracefully', () => {
-    fc.assert(
+  it('should handle corrupted localStorage data gracefully', async () => {
+    await fc.assert(
       fc.property(
         fc.string().filter((s) => {
           // Filter out strings that parse to valid accessibility settings
@@ -488,8 +488,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should clear all preferences correctly', () => {
-    fc.assert(
+  it('should clear all preferences correctly', async () => {
+    await fc.assert(
       fc.property(
         accessibilityArbitrary,
         fc.boolean(),
@@ -540,8 +540,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should provide accurate storage information', () => {
-    fc.assert(
+  it('should provide accurate storage information', async () => {
+    await fc.assert(
       fc.property(accessibilityArbitrary, (settings) => {
         // Get initial storage info
         const initialInfo = getStorageInfo();
@@ -561,8 +561,8 @@ describe('Property 11: Preference persistence', () => {
     );
   });
 
-  it('should maintain data consistency across multiple operations', () => {
-    fc.assert(
+  it('should maintain data consistency across multiple operations', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.oneof(

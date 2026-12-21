@@ -172,8 +172,8 @@ const environmentConfigArbitrary = fc.record({
 
 describe('PWA Functionality Property Tests', () => {
   describe('Property 17: Progressive Web App functionality', () => {
-    it('should maintain PWA support detection consistency across different environments', () => {
-      fc.assert(
+    it('should maintain PWA support detection consistency across different environments', async () => {
+      await fc.assert(
         fc.property(environmentConfigArbitrary, (environment) => {
           // Create environment-specific mocks
           const windowRef = environment.hasWindow
@@ -215,8 +215,8 @@ describe('PWA Functionality Property Tests', () => {
       );
     });
 
-    it('should correctly detect PWA installation status across different display modes', () => {
-      fc.assert(
+    it('should correctly detect PWA installation status across different display modes', async () => {
+      await fc.assert(
         fc.property(
           fc.record({
             displayMode: fc.constantFrom('browser', 'standalone', 'minimal-ui', 'fullscreen'),
@@ -261,8 +261,8 @@ describe('PWA Functionality Property Tests', () => {
       );
     });
 
-    it('should handle offline status detection consistently', () => {
-      fc.assert(
+    it('should handle offline status detection consistently', async () => {
+      await fc.assert(
         fc.property(networkStatusArbitrary, (onlineStatus) => {
           // Create navigator mock with specific online status
           const navigatorRef = createMockNavigator({
@@ -287,7 +287,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should properly cache progress data for any valid progress input', async () => {
       await fc.assert(
-        fc.asyncProperty(progressDataArbitrary, async (progressData) => {
+        fc.property(progressDataArbitrary, async (progressData) => {
           // Setup proper mocks for service worker
           const mockServiceWorker = createMockServiceWorker();
           mockServiceWorker.register.mockResolvedValue({
@@ -330,7 +330,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should properly cache achievement data for any valid achievement input', async () => {
       await fc.assert(
-        fc.asyncProperty(achievementDataArbitrary, async (achievementData) => {
+        fc.property(achievementDataArbitrary, async (achievementData) => {
           // Setup proper mocks for service worker
           const mockServiceWorker = createMockServiceWorker();
           mockServiceWorker.register.mockResolvedValue({
@@ -371,7 +371,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should handle notification permission requests consistently', async () => {
       await fc.assert(
-        fc.asyncProperty(notificationPermissionArbitrary, async (permission) => {
+        fc.property(notificationPermissionArbitrary, async (permission) => {
           // Create proper notification mock
           const mockNotification = createMockNotification(permission);
           const windowRef = createMockWindow({
@@ -400,7 +400,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should maintain service worker lifecycle consistency', async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.record({
             registrationSuccess: fc.boolean(),
             hasActiveWorker: fc.boolean(),
@@ -473,7 +473,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should handle cache operations gracefully under various conditions', async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.record({
             cacheAvailable: fc.boolean(),
             cacheOperationSuccess: fc.boolean(),
@@ -514,7 +514,7 @@ describe('PWA Functionality Property Tests', () => {
 
     it('should maintain data integrity during offline/online transitions', async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.tuple(progressDataArbitrary, achievementDataArbitrary, fc.boolean()),
           async ([progressData, achievementData, initialOnlineStatus]) => {
             // Setup comprehensive mocks

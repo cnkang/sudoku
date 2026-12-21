@@ -275,8 +275,8 @@ describe('Property 10: State persistence across grid changes', () => {
     lastPlayed: fc.option(fc.date(), { nil: null }),
   });
 
-  it('should preserve accessibility settings when changing grid sizes', () => {
-    fc.assert(
+  it('should preserve accessibility settings when changing grid sizes', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         gridConfigArbitrary,
@@ -291,8 +291,8 @@ describe('Property 10: State persistence across grid changes', () => {
     );
   });
 
-  it('should preserve progress tracking for all grid sizes when changing grids', () => {
-    fc.assert(
+  it('should preserve progress tracking for all grid sizes when changing grids', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         gridConfigArbitrary,
@@ -309,8 +309,8 @@ describe('Property 10: State persistence across grid changes', () => {
     );
   });
 
-  it('should reset game state but preserve user preferences when changing grid sizes', () => {
-    fc.assert(
+  it('should reset game state but preserve user preferences when changing grid sizes', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArbitrary,
         gridConfigArbitrary,
@@ -326,8 +326,8 @@ describe('Property 10: State persistence across grid changes', () => {
     );
   });
 
-  it('should handle child mode appropriately when changing to child-friendly grids', () => {
-    fc.assert(
+  it('should handle child mode appropriately when changing to child-friendly grids', async () => {
+    await fc.assert(
       fc.property(fc.boolean(), (initialChildMode) => {
         expect(assertChildModeHandling(initialChildMode)).toBe(true);
       }),
@@ -337,8 +337,8 @@ describe('Property 10: State persistence across grid changes', () => {
     );
   });
 
-  it('should maintain state consistency across multiple grid changes', () => {
-    fc.assert(
+  it('should maintain state consistency across multiple grid changes', async () => {
+    await fc.assert(
       fc.property(
         fc.array(gridConfigArbitrary, { minLength: 2, maxLength: 5 }),
         accessibilityArbitrary,

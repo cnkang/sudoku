@@ -8,7 +8,7 @@
  */
 
 import { act, renderHook } from '@testing-library/react';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import type { GridConfig } from '@/types';
 import { useAudioAccessibility } from '../useAudioAccessibility';
@@ -210,8 +210,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     vi.restoreAllMocks();
   });
 
-  it('Property 15.1: Audio descriptions are provided for cell descriptions when audio feedback is enabled', () => {
-    fc.assert(
+  it('Property 15.1: Audio descriptions are provided for cell descriptions when audio feedback is enabled', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArb,
         cellPositionArb,
@@ -281,8 +281,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     );
   });
 
-  it('Property 15.2: Audio descriptions are not provided when audio feedback is disabled', () => {
-    fc.assert(
+  it('Property 15.2: Audio descriptions are not provided when audio feedback is disabled', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArb,
         cellPositionArb,
@@ -313,8 +313,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     );
   });
 
-  it('Property 15.3: Move announcements provide appropriate feedback for correct and incorrect moves', () => {
-    fc.assert(
+  it('Property 15.3: Move announcements provide appropriate feedback for correct and incorrect moves', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArb,
         cellPositionArb,
@@ -362,8 +362,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     );
   });
 
-  it('Property 15.4: Error messages are spoken with appropriate tone for child mode', () => {
-    fc.assert(
+  it('Property 15.4: Error messages are spoken with appropriate tone for child mode', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 1, maxLength: 100 }),
         fc.boolean(), // childMode
@@ -406,8 +406,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     );
   });
 
-  it('Property 15.5: Game state changes trigger appropriate audio announcements', () => {
-    fc.assert(
+  it('Property 15.5: Game state changes trigger appropriate audio announcements', async () => {
+    await fc.assert(
       fc.property(
         gridConfigArb,
         fc.boolean(), // childMode
@@ -448,8 +448,8 @@ describe('useAudioAccessibility - Property-based tests', () => {
     );
   });
 
-  it('Property 15.6: Audio settings can be updated and persist correctly', () => {
-    fc.assert(
+  it('Property 15.6: Audio settings can be updated and persist correctly', async () => {
+    await fc.assert(
       fc.property(
         accessibilitySettingsArb,
         fc.record({

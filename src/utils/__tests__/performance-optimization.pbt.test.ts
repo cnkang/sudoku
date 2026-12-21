@@ -55,8 +55,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
    * Tests that performance thresholds are properly defined and monitoring works correctly
    */
 
-  it('should have properly defined performance thresholds', () => {
-    fc.assert(
+  it('should have properly defined performance thresholds', async () => {
+    await fc.assert(
       fc.property(fc.constantFrom('LCP', 'FID', 'CLS', 'FCP', 'TTI'), (metricName) => {
         const threshold = PERFORMANCE_THRESHOLDS[metricName as keyof typeof PERFORMANCE_THRESHOLDS];
 
@@ -80,8 +80,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should correctly classify performance metrics', () => {
-    fc.assert(
+  it('should correctly classify performance metrics', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           metricName: fc.constantFrom('LCP', 'FID', 'CLS'),
@@ -113,8 +113,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should handle performance monitoring initialization gracefully', () => {
-    fc.assert(
+  it('should handle performance monitoring initialization gracefully', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           hasPerformanceObserver: fc.boolean(),
@@ -136,8 +136,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should track React optimization metrics correctly', () => {
-    fc.assert(
+  it('should track React optimization metrics correctly', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           componentName: fc.string({ minLength: 1, maxLength: 50 }),
@@ -180,8 +180,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should create lazy components with proper structure', () => {
-    fc.assert(
+  it('should create lazy components with proper structure', async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 1, maxLength: 20 }), (_componentName) => {
         const mockComponent = vi.fn(() => null);
         const mockImport = vi.fn().mockResolvedValue({ default: mockComponent });
@@ -199,8 +199,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should wrap components with performance tracking', () => {
-    fc.assert(
+  it('should wrap components with performance tracking', async () => {
+    await fc.assert(
       fc.property(
         fc.string({ minLength: 1, maxLength: 20 }).filter((s) => s.trim().length > 0),
         (componentName) => {
@@ -217,8 +217,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should handle bundle size monitoring', () => {
-    fc.assert(
+  it('should handle bundle size monitoring', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           hasNavigationTiming: fc.boolean(),
@@ -245,8 +245,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should validate performance requirements correctly', () => {
-    fc.assert(
+  it('should validate performance requirements correctly', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           lcpRating: fc.constantFrom('good', 'needs-improvement', 'poor'),
@@ -268,8 +268,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should handle edge cases in performance calculations', () => {
-    fc.assert(
+  it('should handle edge cases in performance calculations', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           renderCount: fc.integer({ min: 0, max: 1000 }),
@@ -318,8 +318,8 @@ describe('Performance Optimization Compliance Property Tests', () => {
     );
   });
 
-  it('should maintain consistent API across different usage patterns', () => {
-    fc.assert(
+  it('should maintain consistent API across different usage patterns', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({
