@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 import { GridConfigManager } from '@/utils/gridConfig';
 
@@ -62,8 +62,8 @@ describe('GridConfig Property-Based Tests', () => {
    * that exactly match the grid configuration
    * Validates: Requirements 1.2, 4.2, 4.3
    */
-  it('should maintain grid configuration consistency across all supported sizes', () => {
-    fc.assert(
+  it('should maintain grid configuration consistency across all supported sizes', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(4, 6, 9),
         fc.integer({ min: 0, max: 100 }), // row

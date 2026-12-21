@@ -111,9 +111,9 @@ function countSolutions(board: number[][], config: TestConfig): number {
   return solutions.length;
 }
 
-const assertUniqueSolutionFor4x4 = async (): Promise<void> =>
-  fc.assert(
-    fc.asyncProperty(
+const assertUniqueSolutionFor4x4 = async (): Promise<void> => {
+  await fc.assert(
+    fc.property(
       fc.integer({ min: 1, max: 3 }), // Use lower difficulty for faster testing
       async (difficulty) => {
         const config = getConfig(4);
@@ -134,10 +134,11 @@ const assertUniqueSolutionFor4x4 = async (): Promise<void> =>
     ),
     { numRuns: 5 }, // Very few runs for this expensive test
   );
+};
 
-const assertValidPuzzleStructure = async (): Promise<void> =>
-  fc.assert(
-    fc.asyncProperty(
+const assertValidPuzzleStructure = async (): Promise<void> => {
+  await fc.assert(
+    fc.property(
       fc.constantFrom(4, 6, 9),
       fc.integer({ min: 1, max: 3 }),
       async (gridSize, difficulty) => {
@@ -172,10 +173,11 @@ const assertValidPuzzleStructure = async (): Promise<void> =>
     ),
     { numRuns: 20 },
   );
+};
 
-const assertClueCountsWithinDifficultyRange = async (): Promise<void> =>
-  fc.assert(
-    fc.asyncProperty(
+const assertClueCountsWithinDifficultyRange = async (): Promise<void> => {
+  await fc.assert(
+    fc.property(
       fc.constantFrom(4, 6, 9),
       fc.integer({ min: 1, max: 5 }),
       async (gridSize, difficulty) => {
@@ -194,6 +196,7 @@ const assertClueCountsWithinDifficultyRange = async (): Promise<void> =>
     ),
     { numRuns: 15 },
   );
+};
 
 describe('Sudoku Generator Property-Based Tests', () => {
   describe('Property 2: Unique solution guarantee', () => {

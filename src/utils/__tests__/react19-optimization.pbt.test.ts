@@ -4,7 +4,7 @@
  * Validates: Requirements 8.2
  */
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 // Mock React Compiler optimization tracking
@@ -117,8 +117,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     vi.clearAllMocks();
   });
 
-  it('Property 20.1: React Compiler should automatically optimize components without manual intervention', () => {
-    fc.assert(
+  it('Property 20.1: React Compiler should automatically optimize components without manual intervention', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.string({ minLength: 5, maxLength: 20 }), {
           minLength: 1,
@@ -195,8 +195,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.2: React Compiler optimizations should scale efficiently with component complexity', () => {
-    fc.assert(
+  it('Property 20.2: React Compiler optimizations should scale efficiently with component complexity', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 50 }), // Component count
         fc.integer({ min: 1, max: 10 }), // Component complexity (1-10 scale)
@@ -244,8 +244,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.3: Bundle size impact should be minimal and justified by runtime performance gains', () => {
-    fc.assert(
+  it('Property 20.3: Bundle size impact should be minimal and justified by runtime performance gains', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 100, max: 2000 }), // Original bundle size (KB)
         fc.integer({ min: 5, max: 100 }), // Component count
@@ -287,8 +287,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.4: Memory usage should decrease with React Compiler optimizations', () => {
-    fc.assert(
+  it('Property 20.4: Memory usage should decrease with React Compiler optimizations', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 10, max: 200 }), // Base memory usage (MB)
         fc.integer({ min: 50, max: 2000 }), // Render count
@@ -330,8 +330,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.5: React Compiler should maintain correctness while optimizing', () => {
-    fc.assert(
+  it('Property 20.5: React Compiler should maintain correctness while optimizing', async () => {
+    await fc.assert(
       fc.property(
         fc.array(fc.string({ minLength: 3, maxLength: 15 }), {
           minLength: 1,
@@ -400,8 +400,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.6: React Compiler should work effectively with modern React patterns', () => {
-    fc.assert(
+  it('Property 20.6: React Compiler should work effectively with modern React patterns', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }), // Number of hooks used
         fc.integer({ min: 1, max: 10 }), // Number of context consumers
@@ -464,8 +464,8 @@ describe('React 19 Optimization Effectiveness Property Tests', () => {
     );
   });
 
-  it('Property 20.7: React Compiler optimizations should be consistent across different environments', () => {
-    fc.assert(
+  it('Property 20.7: React Compiler optimizations should be consistent across different environments', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('development', 'production', 'test'), // Environment
         fc.integer({ min: 10, max: 200 }), // Component count

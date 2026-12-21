@@ -4,7 +4,7 @@
  * Validates: Requirements 6.2, 8.3
  */
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 
 // Mock DOM environment for CSS testing
@@ -167,8 +167,8 @@ const validateFeatureSupport = (
 };
 
 describe('Modern CSS Responsiveness Property Tests', () => {
-  it('Property 18.1: Container queries should adapt grid cell sizes correctly across all breakpoints', () => {
-    fc.assert(
+  it('Property 18.1: Container queries should adapt grid cell sizes correctly across all breakpoints', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 280, max: 1200 }), // Container width
         fc.constantFrom(4, 6, 9), // Grid size
@@ -257,8 +257,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.2: Modern viewport units should calculate correctly for mobile optimization', () => {
-    fc.assert(
+  it('Property 18.2: Modern viewport units should calculate correctly for mobile optimization', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 568, max: 1024 }), // Viewport height
         fc.integer({ min: 0, max: 44 }), // Safe area top
@@ -289,8 +289,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.3: CSS Grid layouts should adapt correctly based on container size', () => {
-    fc.assert(
+  it('Property 18.3: CSS Grid layouts should adapt correctly based on container size', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 320, max: 1200 }), // Container width
         fc.integer({ min: 1, max: 6 }), // Number of grid items
@@ -328,8 +328,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.4: Flexbox layouts should adapt correctly for different screen sizes', () => {
-    fc.assert(
+  it('Property 18.4: Flexbox layouts should adapt correctly for different screen sizes', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 280, max: 1200 }), // Container width
         fc.integer({ min: 3, max: 8 }), // Number of buttons
@@ -372,8 +372,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.5: Touch targets should meet WCAG AAA requirements across all responsive breakpoints', () => {
-    fc.assert(
+  it('Property 18.5: Touch targets should meet WCAG AAA requirements across all responsive breakpoints', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 280, max: 1200 }), // Screen width
         fc.integer({ min: 568, max: 1024 }), // Screen height
@@ -422,8 +422,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.6: CSS Container Queries should provide correct breakpoint classifications', () => {
-    fc.assert(
+  it('Property 18.6: CSS Container Queries should provide correct breakpoint classifications', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 280, max: 1400 }), // Container width
         // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: property test covers multiple branches
@@ -461,8 +461,8 @@ describe('Modern CSS Responsiveness Property Tests', () => {
     );
   });
 
-  it('Property 18.7: Modern CSS features should degrade gracefully', () => {
-    fc.assert(
+  it('Property 18.7: Modern CSS features should degrade gracefully', async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(), // Container query support
         fc.boolean(), // CSS Grid support

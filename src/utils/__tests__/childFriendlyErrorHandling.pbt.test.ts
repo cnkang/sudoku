@@ -4,7 +4,7 @@
  * Validates: Requirements 5.5
  */
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 import {
   createChildFriendlyError,
@@ -123,8 +123,8 @@ const assertFormattedMessage = (errorType: string, audience: string) => {
 
 describe('Child-Friendly Error Handling - Property Tests', () => {
   describe('Property 14: Gentle error messaging', () => {
-    it('should always use encouraging language in child mode', () => {
-      fc.assert(
+    it('should always use encouraging language in child mode', async () => {
+      await fc.assert(
         fc.property(errorTypeGen, gridSizeGen, (errorType, gridSize) => {
           expect(assertEncouragingLanguage(errorType, gridSize)).toBe(true);
         }),
@@ -132,8 +132,8 @@ describe('Child-Friendly Error Handling - Property Tests', () => {
       );
     });
 
-    it('should provide educational explanations for all error types', () => {
-      fc.assert(
+    it('should provide educational explanations for all error types', async () => {
+      await fc.assert(
         fc.property(errorTypeGen, (errorType) => {
           expect(assertEducationalExplanations(errorType)).toBe(true);
         }),
@@ -141,8 +141,8 @@ describe('Child-Friendly Error Handling - Property Tests', () => {
       );
     });
 
-    it('should always provide recovery actions for errors', () => {
-      fc.assert(
+    it('should always provide recovery actions for errors', async () => {
+      await fc.assert(
         fc.property(
           errorTypeGen,
           fc.boolean(), // can undo
@@ -154,8 +154,8 @@ describe('Child-Friendly Error Handling - Property Tests', () => {
       );
     });
 
-    it('should generate appropriate encouragement messages', () => {
-      fc.assert(
+    it('should generate appropriate encouragement messages', async () => {
+      await fc.assert(
         fc.property(encouragementTypeGen, (encouragementType) => {
           expect(assertEncouragementMessage(encouragementType)).toBe(true);
         }),
@@ -163,8 +163,8 @@ describe('Child-Friendly Error Handling - Property Tests', () => {
       );
     });
 
-    it('should format messages appropriately for different audiences', () => {
-      fc.assert(
+    it('should format messages appropriately for different audiences', async () => {
+      await fc.assert(
         fc.property(errorTypeGen, fc.constantFrom('child', 'adult'), (errorType, audience) => {
           expect(assertFormattedMessage(errorType, audience)).toBe(true);
         }),

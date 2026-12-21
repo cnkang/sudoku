@@ -389,8 +389,8 @@ describe('SudokuGrid Property-Based Tests', () => {
   };
 
   describe('Property 6: Touch target accessibility', () => {
-    it('ensures all interactive elements meet minimum touch target size requirements', () => {
-      fc.assert(
+    it('ensures all interactive elements meet minimum touch target size requirements', async () => {
+      await fc.assert(
         fc.property(
           gridSizeArb,
           childModeArb,
@@ -423,7 +423,7 @@ describe('SudokuGrid Property-Based Tests', () => {
         {
           numRuns: property6Runs,
           verbose: true,
-          interruptAfterTimeLimit: propertyTimeLimitMs,
+          plugins: [fc.interruptAfterTimeLimit(propertyTimeLimitMs)],
           examples: [
             // Test specific combinations that are important
             [4, true, { highContrast: false, reducedMotion: false, largeText: false }], // 4x4 child mode
@@ -436,8 +436,8 @@ describe('SudokuGrid Property-Based Tests', () => {
   });
 
   describe('Property 7: Responsive layout adaptation', () => {
-    it('adapts layout correctly across different container sizes and grid configurations', () => {
-      fc.assert(
+    it('adapts layout correctly across different container sizes and grid configurations', async () => {
+      await fc.assert(
         fc.property(
           gridSizeArb,
           childModeArb,
@@ -472,15 +472,15 @@ describe('SudokuGrid Property-Based Tests', () => {
         {
           numRuns: property7Runs,
           verbose: true,
-          interruptAfterTimeLimit: propertyTimeLimitMs,
+          plugins: [fc.interruptAfterTimeLimit(propertyTimeLimitMs)],
         },
       );
     });
   });
 
   describe('Property 18: Modern CSS responsiveness', () => {
-    it('validates CSS Container Queries and modern viewport support', () => {
-      fc.assert(
+    it('validates CSS Container Queries and modern viewport support', async () => {
+      await fc.assert(
         fc.property(
           gridSizeArb,
           childModeArb,
@@ -506,15 +506,15 @@ describe('SudokuGrid Property-Based Tests', () => {
         {
           numRuns: property18Runs,
           verbose: true,
-          interruptAfterTimeLimit: propertyTimeLimitMs,
+          plugins: [fc.interruptAfterTimeLimit(propertyTimeLimitMs)],
         },
       );
     });
   });
 
   describe('Property 4: Child-friendly visual feedback', () => {
-    it('provides appropriate visual feedback for child users', () => {
-      fc.assert(
+    it('provides appropriate visual feedback for child users', async () => {
+      await fc.assert(
         fc.property(
           gridSizeArb,
           fc.boolean(), // hasError
@@ -551,7 +551,7 @@ describe('SudokuGrid Property-Based Tests', () => {
         {
           numRuns: property4Runs,
           verbose: true,
-          interruptAfterTimeLimit: propertyTimeLimitMs,
+          plugins: [fc.interruptAfterTimeLimit(propertyTimeLimitMs)],
         },
       );
     });

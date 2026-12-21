@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vite-plus/test';
 
 /**
@@ -12,8 +12,8 @@ import { describe, expect, it } from 'vite-plus/test';
  */
 
 describe('Modern Toolchain Performance Properties', () => {
-  it('Property 21: Modern development tool efficiency - Biome should be significantly faster than traditional ESLint+Prettier', () => {
-    fc.assert(
+  it('Property 21: Modern development tool efficiency - Biome should be significantly faster than traditional ESLint+Prettier', async () => {
+    await fc.assert(
       fc.property(
         // Generate various code samples to test linting configuration
         fc.array(
@@ -82,8 +82,8 @@ describe('Modern Toolchain Performance Properties', () => {
     );
   });
 
-  it('Property 21: Modern development tool efficiency - TypeScript 5.9+ optimizations should be enabled', () => {
-    fc.assert(
+  it('Property 21: Modern development tool efficiency - TypeScript 5.9+ optimizations should be enabled', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           strictMode: fc.boolean(),
@@ -116,8 +116,8 @@ describe('Modern Toolchain Performance Properties', () => {
     );
   });
 
-  it('Property 21: Modern development tool efficiency - React 19 with React Compiler should provide automatic optimizations', () => {
-    fc.assert(
+  it('Property 21: Modern development tool efficiency - React 19 with React Compiler should provide automatic optimizations', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({
@@ -157,8 +157,8 @@ describe('Modern Toolchain Performance Properties', () => {
     );
   });
 
-  it('Property 21: Modern development tool efficiency - Vitest 4.0+ should provide enhanced testing performance', () => {
-    fc.assert(
+  it('Property 21: Modern development tool efficiency - Vitest 4.0+ should provide enhanced testing performance', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           testFileCount: fc.integer({ min: 1, max: 100 }),
@@ -194,8 +194,8 @@ describe('Modern Toolchain Performance Properties', () => {
     );
   });
 
-  it('Property 21: Modern development tool efficiency - pnpm 12.15.0+ should provide package management efficiency', () => {
-    fc.assert(
+  it('Property 21: Modern development tool efficiency - pnpm 12.15.0+ should provide package management efficiency', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           packageCount: fc.integer({ min: 10, max: 1000 }),
